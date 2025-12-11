@@ -1,214 +1,330 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Health News Daily - Bladder Health Discovery</title>
+    <title>Health Daily: New Bladder Discovery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
     <style>
-        /* Estilos Gerais (Simples e Limpo) */
+        /* --- RESET E ESTILOS GERAIS --- */
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            line-height: 1.6;
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background-color: #f7f9fa;
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
         }
-
-        /* Cabeçalho */
+        a { text-decoration: none; color: inherit; }
+        
+        /* --- CABEÇALHO (HEADER) --- */
         header {
             background-color: #ffffff;
-            border-bottom: 2px solid #0056b3;
+            border-bottom: 1px solid #e0e0e0;
             padding: 15px 0;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
-
-        header h1 {
-            margin: 0;
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-family: 'Merriweather', serif;
+            font-weight: 900;
             font-size: 24px;
-            color: #0056b3;
+            color: #004d99; /* Azul confiável */
+            letter-spacing: -0.5px;
+        }
+        .menu { font-size: 14px; color: #666; font-weight: 600; }
+        .menu span { margin-left: 20px; cursor: pointer; }
+        .menu span:hover { color: #004d99; }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 30px auto;
+            display: flex;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        /* --- COLUNA ESQUERDA (ARTIGO) --- */
+        article {
+            flex: 2; /* Ocupa 2/3 da tela */
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e1e1e1;
+        }
+
+        .category {
             text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Container Principal */
-        .container {
-            max-width: 800px;
-            margin: 20px auto;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 5px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        /* Headline (Título) */
-        h2.headline {
-            font-size: 32px;
-            color: #111;
-            margin-top: 0;
+            font-size: 12px;
+            font-weight: 700;
+            color: #ff6b00;
             margin-bottom: 10px;
-            line-height: 1.2;
-        }
-
-        .sub-headline {
-            font-size: 18px;
-            color: #555;
-            font-style: italic;
-            margin-bottom: 25px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 15px;
-        }
-
-        /* Corpo do Texto */
-        p {
-            font-size: 18px;
-            margin-bottom: 20px;
-        }
-
-        ul {
-            background-color: #f9f9f9;
-            padding: 20px 40px;
-            border-left: 5px solid #0056b3;
-            margin-bottom: 25px;
-        }
-
-        li {
-            font-size: 18px;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        /* Imagem (Placeholder) */
-        .hero-image {
-            width: 100%;
-            height: auto;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            background-color: #ddd; /* Cor cinza se não tiver imagem */
             display: block;
         }
 
-        /* Botão de Ação (CTA) */
-        .cta-container {
-            text-align: center;
-            margin: 40px 0;
-            padding: 30px;
-            background-color: #fff8e1;
-            border: 2px dashed #ff9800;
-            border-radius: 10px;
+        h1.headline {
+            font-family: 'Merriweather', serif;
+            font-size: 36px;
+            line-height: 1.3;
+            color: #111;
+            margin-top: 0;
+            margin-bottom: 15px;
         }
 
-        .btn {
-            display: inline-block;
-            background-color: #ff6600; /* Laranja Conversão */
-            color: #ffffff;
-            padding: 20px 40px;
+        .sub-headline {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+        .author-img {
+            width: 40px;
+            height: 40px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        
+        /* Estilos de Texto do Artigo */
+        article p { margin-bottom: 24px; font-size: 18px; color: #2a2a2a; }
+        article h3 {
+            font-family: 'Merriweather', serif;
             font-size: 24px;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 5px;
-            box-shadow: 0 4px 0 #cc5200;
-            transition: background 0.3s;
-            width: 80%; /* Botão grande no mobile */
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: #111;
+        }
+        
+        /* Lista de Benefícios */
+        .benefits-box {
+            background-color: #f0f7ff;
+            border-left: 4px solid #0056b3;
+            padding: 20px 30px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .benefits-box li {
+            font-size: 18px;
+            margin-bottom: 12px;
+            list-style: none;
         }
 
-        .btn:hover {
-            background-color: #e65c00;
+        /* --- COLUNA DIREITA (SIDEBAR) --- */
+        aside {
+            flex: 1; /* Ocupa 1/3 da tela */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        .btn:active {
-            box-shadow: none;
-            transform: translateY(4px);
+        .sidebar-widget {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e1e1;
+        }
+        .widget-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #004d99;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        .related-post {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        .related-post:last-child { border: none; }
+        .related-thumb { width: 60px; height: 60px; background: #eee; border-radius: 4px; }
+        .related-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+
+        /* --- CTA BOX (CHAMADA PARA AÇÃO) --- */
+        .cta-box {
+            background: linear-gradient(135deg, #fff8f0 0%, #fff 100%);
+            border: 2px solid #ff9900;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.15);
+        }
+        
+        .btn-pulse {
+            display: inline-block;
+            background-color: #d93900; /* Vermelho/Laranja de Urgência */
+            color: white;
+            padding: 20px 35px;
+            font-size: 20px;
+            font-weight: 800;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(217, 57, 0, 0.3);
+            transition: transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+        .btn-pulse:hover {
+            transform: scale(1.02);
+            background-color: #bf3200;
         }
 
-        /* Rodapé */
+        /* --- RODAPÉ --- */
         footer {
+            background-color: #f7f9fa;
+            border-top: 1px solid #e1e1e1;
+            padding: 40px 20px;
             text-align: center;
             font-size: 12px;
-            color: #777;
-            padding: 20px;
-            margin-top: 20px;
-            border-top: 1px solid #ccc;
+            color: #888;
+            margin-top: 50px;
         }
+        footer p { margin-bottom: 10px; }
 
-        footer a {
-            color: #777;
-            text-decoration: underline;
-        }
-
-        /* Mobile */
-        @media (max-width: 600px) {
-            .container {
-                padding: 15px;
-                margin: 10px;
-            }
-            h2.headline {
-                font-size: 26px;
-            }
-            .btn {
-                font-size: 20px;
-                padding: 15px;
-                width: 100%;
-            }
+        /* --- RESPONSIVO (MOBILE) --- */
+        @media (max-width: 768px) {
+            .main-wrapper { flex-direction: column; padding: 0 15px; }
+            article { padding: 20px; }
+            aside { display: none; /* Esconde sidebar no celular para focar na venda */ }
+            h1.headline { font-size: 28px; }
+            .nav-container { justify-content: center; }
+            .menu { display: none; }
+            .btn-pulse { width: 100%; font-size: 18px; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Health News Daily</h1>
+        <div class="nav-container">
+            <div class="logo">Health Daily<span style="color:#ff6b00">.</span></div>
+            <div class="menu">
+                <span>Wellness</span>
+                <span>Nutrition</span>
+                <span>Science</span>
+            </div>
+        </div>
     </header>
 
-    <div class="container">
-        <h2 class="headline">Embarrassing Bladder Leaks? Why Thousands of Women Are Ditching "Kegels" For This New 10-Second Morning Habit</h2>
+    <div class="main-wrapper">
         
-        <p class="sub-headline">Top experts are stunned by a simple, natural method that supports pelvic strength without endless exercises or surgery.</p>
-
-        <p>If you are tired of worrying about where the nearest bathroom is every time you leave the house, you are not alone.</p>
-
-        <p>For years, women have been told that "Kegel exercises" are the only way to strengthen the pelvic floor. But new research suggests that for many women over 40, these exercises might actually be doing more harm than good.</p>
-
-        <h3>The "New Era" Discovery</h3>
-
-        <p>A breakthrough has revealed a simple, natural method—often called the "New Era" of bladder support—that targets the root cause of occasional leakage. It’s not a drug, it involves no surgery, and it takes just seconds a day.</p>
-
-        <p>Women who have tried this method report:</p>
-
-        <ul>
-            <li>✅ Fewer "urgency" moments during the day</li>
-            <li>✅ Sleeping through the night without waking up</li>
-            <li>✅ Finally being able to laugh or sneeze with confidence</li>
-        </ul>
-
-        <p>This method works by targeting the hidden "switch" inside your body that controls bladder muscles, something that standard exercises often miss.</p>
-
-        <h3>How to Learn More?</h3>
-
-        <p>The creators of this formula have released a short video presentation explaining exactly how it works and how you can try it from home starting today.</p>
-
-        <div class="cta-container">
-            <p style="font-weight: bold; margin-bottom: 15px;">Watch The Presentation While It's Still Online:</p>
+        <article>
+            <span class="category">Women's Health / Wellness</span>
             
-            <a href="SEU_LINK_DE_AFILIADO_AQUI" class="btn">WATCH VIDEO NOW &gt;&gt;</a>
+            <h1 class="headline">Embarrassing Bladder Leaks? Why Women Are Ditching "Kegels" For This 10-Second Morning Habit</h1>
             
-            <p style="font-size: 14px; margin-top: 10px; color: #666;">(Click to check availability)</p>
-        </div>
+            <p class="sub-headline">Top urologists are stunned by a simple, natural method that supports pelvic strength without endless exercises or surgery.</p>
+
+            <div class="author-box">
+                <div class="author-img" style="background: url('https://randomuser.me/api/portraits/women/44.jpg'); background-size: cover;"></div>
+                <div>
+                    <strong>By Sarah Jenkins, Health Editor</strong><br>
+                    <span id="date-placeholder">Updated Today</span>
+                </div>
+            </div>
+
+            <p>If you are tired of worrying about where the nearest bathroom is every time you leave the house, <strong>you are not alone.</strong></p>
+
+            <p>For years, women have been told that "Kegel exercises" are the only way to strengthen the pelvic floor. But new research suggests that for many women over 40, these exercises might actually be doing more harm than good.</p>
+
+            <h3>The "New Era" Discovery</h3>
+            <p>A breakthrough has revealed a simple, natural method—often called the "New Era" of bladder support—that targets the root cause of occasional leakage. It’s not a drug, it involves no surgery, and it takes just seconds a day.</p>
+
+            <div class="benefits-box">
+                <strong>Women who tried this report:</strong>
+                <ul>
+                    <li>✅ Fewer "urgency" moments during the day</li>
+                    <li>✅ Sleeping through the night without waking up</li>
+                    <li>✅ Finally being able to laugh or sneeze with confidence</li>
+                </ul>
+            </div>
+
+            <p>This method works by targeting the hidden "switch" inside your body that controls bladder muscles, something that standard exercises often miss.</p>
+
+            <h3>How to Learn More?</h3>
+            <p>The creators of this formula have released a short video presentation explaining exactly how it works and how you can try it from home.</p>
+
+            <div class="cta-box">
+                <h3 style="margin-top:0; color:#d93900;">Special Video Presentation</h3>
+                <p>Watch the video while it's still available online. Click the button below to check availability.</p>
+                
+                <a href="SEU_LINK_DE_AFILIADO_AQUI" class="btn-pulse">WATCH VIDEO NOW &gt;&gt;</a>
+                
+                <p style="font-size:13px; margin-top:15px; color:#888;">(100% Secure & Private)</p>
+            </div>
+
+        </article>
+
+        <aside>
+            <div class="sidebar-widget">
+                <div class="widget-title">Trending Now</div>
+                
+                <div class="related-post">
+                    <div class="related-thumb" style="background-color:#d4e5f7;"></div>
+                    <div class="related-title">5 Foods to Avoid Before Bedtime</div>
+                </div>
+                <div class="related-post">
+                    <div class="related-thumb" style="background-color:#ffe0b2;"></div>
+                    <div class="related-title">The "Morning Walk" Benefit for Women 40+</div>
+                </div>
+                <div class="related-post">
+                    <div class="related-thumb" style="background-color:#c8e6c9;"></div>
+                    <div class="related-title">Why Hydration Matters More Than You Think</div>
+                </div>
+            </div>
+
+            <div class="sidebar-widget" style="text-align:center;">
+                <div class="widget-title">Daily Tip</div>
+                <p style="font-size:14px;">Did you know? Stress can increase bladder sensitivity. Take 5 minutes to breathe deeply today.</p>
+            </div>
+        </aside>
 
     </div>
 
     <footer>
-        <p>Copyright © 2025 Health News Daily. All Rights Reserved.</p>
+        <p>Copyright © 2025 Health Daily News. All Rights Reserved.</p>
         <p>
-            The content of this site is for informational purposes only and is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician with any questions you may have regarding a medical condition.
+            The content of this site is for informational purposes only and is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician.
         </p>
-        <p>
-            <strong>Advertising Disclosure:</strong> This site is an affiliate marketing page. We may receive a commission if you purchase through our links, at no extra cost to you. This is not an official news site.
+        <p style="opacity: 0.7;">
+            <strong>Advertising Disclosure:</strong> This site is an affiliate marketing page. We may receive a commission if you purchase through our links. This is not an official news site.
         </p>
         <p>
             <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact</a>
         </p>
     </footer>
+
+    <script>
+        const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('date-placeholder').innerText = "Updated: " + new Date().toLocaleDateString('en-US', dateOptions);
+    </script>
 
 </body>
 </html>
